@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App - Task Manager</title>
+    <link rel="stylesheet" href="todo-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-tasks"></i> My Tasks
+                </h1>
+                <p class="subtitle">Organize your day, one task at a time</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        class="task-input" 
+                        placeholder="Add a new task..."
+                        autocomplete="off"
+                    >
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button id="addBtn" class="add-btn">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-list"></i> All
+                    </button>
+                    <button class="filter-btn" data-filter="active">
+                        <i class="fas fa-circle"></i> Active
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                    <button class="filter-btn" data-filter="high">
+                        <i class="fas fa-fire"></i> High Priority
+                    </button>
+                </div>
+                <div class="sort-buttons">
+                    <button class="sort-btn" id="sortDateBtn" title="Sort by Date">
+                        <i class="fas fa-calendar"></i>
+                    </button>
+                    <button class="sort-btn" id="sortPriorityBtn" title="Sort by Priority">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-value" id="totalTasks">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon active">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Active</span>
+                        <span class="stat-value" id="activeTasks">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-value" id="completedTasks">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon progress">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Progress</span>
+                        <span class="stat-value" id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="task-list-section">
+                <div id="taskList" class="task-list">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h2>No tasks yet</h2>
+                    <p>Add a new task to get started!</p>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-section">
+                <button id="clearCompletedBtn" class="action-btn clear-btn">
+                    <i class="fas fa-trash-alt"></i> Clear Completed
+                </button>
+                <button id="clearAllBtn" class="action-btn delete-btn">
+                    <i class="fas fa-broom"></i> Clear All
+                </button>
+                <button id="exportBtn" class="action-btn export-btn">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h2 id="confirmTitle">Confirm Action</h2>
+            <p id="confirmMessage">Are you sure?</p>
+            <div class="modal-buttons">
+                <button id="cancelBtn" class="modal-btn cancel">Cancel</button>
+                <button id="confirmBtn" class="modal-btn confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Keyboard Shortcuts Info -->
+    <div class="shortcuts-info">
+        <button id="shortcutsBtn" class="shortcuts-btn" title="Keyboard Shortcuts">
+            <i class="fas fa-keyboard"></i>
+        </button>
+        <div id="shortcutsPanel" class="shortcuts-panel">
+            <h3>Keyboard Shortcuts</h3>
+            <ul>
+                <li><kbd>Enter</kbd> - Add task</li>
+                <li><kbd>Ctrl + A</kbd> - Select all</li>
+                <li><kbd>Ctrl + D</kbd> - Delete task</li>
+                <li><kbd>Ctrl + E</kbd> - Export tasks</li>
+            </ul>
+            <button id="closeShortcuts" class="close-shortcuts">Close</button>
+        </div>
+    </div>
+
+    <script src="todo-script.js"></script>
+</body>
+</html>
